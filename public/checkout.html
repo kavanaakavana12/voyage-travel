@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bundled Trip Checkout — Voyage Travel Agency</title>
+  <meta name="description" content="Review your multi-service travel package, schedule service timings, apply promo codes, and complete checkout.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="logo-brand">
+        <div class="logo-icon">✈</div>
+        <span>Voyage</span>
+        <span class="logo-tag">Checkout</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Home</a></li>
+          <li><a href="/services.html" class="nav-link">All Services</a></li>
+          <li><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-auth-slot">
+          <a href="/login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Container -->
+  <main class="container" style="padding-top: 36px; padding-bottom: 64px;">
+    
+    <div class="section-header" style="margin-bottom: 24px;">
+      <div>
+        <h1 class="section-title">Bundled Trip Checkout</h1>
+        <p class="section-subtitle">Configure individual service timings, apply discounts, and confirm your package.</p>
+      </div>
+      <a href="/services.html" class="btn btn-secondary btn-sm">+ Add More Services</a>
+    </div>
+
+    <!-- Empty State -->
+    <div id="checkout-empty-state" style="display: none; text-align: center; padding: 60px 20px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);">
+      <div style="font-size: 3.5rem; margin-bottom: 12px;">🎒</div>
+      <h2>Your Trip Cart is Empty</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;">You don't have any travel services selected for booking.</p>
+      <a href="/services.html" class="btn btn-primary" style="margin-top: 18px;">Browse Services & Packages</a>
+    </div>
+
+    <!-- Active Checkout Grid -->
+    <div id="checkout-active-layout" class="checkout-layout">
+      
+      <!-- Left Column: Trip Plan & Service Items -->
+      <section>
+        
+        <!-- Destination & Trip Dates Card -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">1. Trip Dates & Destination</h2>
+          <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px;">
+            <div>
+              <label class="form-label" for="checkout-place">Primary Destination</label>
+              <input type="text" id="checkout-place" class="form-input" placeholder="e.g. Goa, Manali, Paris" required>
+            </div>
+            <div>
+              <label class="form-label" for="checkout-start-date">Start Date</label>
+              <input type="date" id="checkout-start-date" class="form-input" required>
+            </div>
+            <div>
+              <label class="form-label" for="checkout-end-date">End Date</label>
+              <input type="date" id="checkout-end-date" class="form-input" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Service Schedule Card -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">2. Bundled Services Schedule & Timing</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Set exact check-in, departure, or pickup times for each item in your trip.</p>
+          <div id="checkout-items-list">
+            <!-- Rendered by checkout.js -->
+          </div>
+        </div>
+
+        <!-- Payment Card -->
+        <div class="checkout-card">
+          <h2 class="checkout-card-title">3. Mock Payment Processing</h2>
+          
+          <!-- Mock Card Visual -->
+          <div class="mock-card-visual">
+            <div class="mock-card-top">
+              <div class="mock-card-chip"></div>
+              <span style="font-weight: 700; letter-spacing: 1px;">VOYAGE TRAVEL CARD</span>
+            </div>
+            <div class="mock-card-number">4532 •••• •••• 8892</div>
+            <div class="mock-card-bottom">
+              <div>
+                <div>Cardholder</div>
+                <strong style="color: #fff;">DEMO TRAVELER</strong>
+              </div>
+              <div>
+                <div>Expires</div>
+                <strong style="color: #fff;">12/28</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px;">
+            <div>
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-input" value="4532 8921 9901 8892" readonly>
+            </div>
+            <div>
+              <label class="form-label">Expiry Date</label>
+              <input type="text" class="form-input" value="12/28" readonly>
+            </div>
+            <div>
+              <label class="form-label">CVV</label>
+              <input type="password" class="form-input" value="789" readonly>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Order Summary & Promo Code -->
+      <aside>
+        <div class="checkout-card" style="position: sticky; top: 96px;">
+          <h2 class="checkout-card-title">Trip Summary</h2>
+
+          <!-- Promo Code Box -->
+          <div class="form-group">
+            <label class="form-label" for="promo-code-input">Have a Promo Coupon?</label>
+            <div class="promo-input-wrap">
+              <input type="text" id="promo-code-input" class="form-input" placeholder="e.g. VOYAGE20" style="text-transform: uppercase;">
+              <button type="button" id="apply-promo-btn" class="btn btn-secondary">Apply</button>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+              Try: <code>VOYAGE20</code> (20% Off), <code>WANDER50</code> (50% Off)
+            </div>
+          </div>
+
+          <!-- Price Calculation Lines -->
+          <div style="padding: 16px 0; border-top: 1px solid var(--border);">
+            <div class="summary-line">
+              <span>Items Subtotal</span>
+              <strong id="summary-subtotal">₹0</strong>
+            </div>
+
+            <div id="summary-discount-row" class="summary-line" style="display: none;">
+              <span style="color: var(--success);">Promo Discount</span>
+              <strong id="summary-discount-val" class="summary-discount">- ₹0</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>Taxes & Service Fees</span>
+              <span style="color: var(--success); font-weight: 700;">₹0 (Free / Waived)</span>
+            </div>
+
+            <div class="summary-line total">
+              <span>Final Total</span>
+              <span id="summary-final-total" style="color: var(--primary);">₹0</span>
+            </div>
+          </div>
+
+          <button type="button" id="complete-booking-btn" class="btn btn-primary btn-block btn-lg" style="margin-top: 12px;">
+            <span>Complete Booking & Pay (<span id="pay-button-amount">₹0</span>)</span>
+          </button>
+
+          <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 12px;">
+            🔒 Secure Mock Transaction • Instant In-App Confirmation
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-confirmed-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 620px;">
+      <div id="confirmation-modal-body" class="modal-body">
+        <!-- Rendered by checkout.js -->
+      </div>
+      <div class="modal-footer">
+        <a href="/my-bookings.html" class="btn btn-primary">
+          View in My Bookings →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">✈ Voyage Travel Agency</span>
+      </div>
+      <div>
+        <span>Demo Credentials: <code>traveler@example.com</code> / <code>password123</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

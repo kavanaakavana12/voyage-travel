@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — Voyage Travel Agency</title>
+  <meta name="description" content="View and manage all your multi-service travel itineraries, modify dates, or download booking invoices.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="logo-brand">
+        <div class="logo-icon">✈</div>
+        <span>Voyage</span>
+        <span class="logo-tag">My Bookings</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Home</a></li>
+          <li><a href="/services.html" class="nav-link">All Services</a></li>
+          <li><a href="/my-bookings.html" class="nav-link active">My Bookings</a></li>
+          <li id="nav-admin-link" style="display: none;"><a href="/admin.html" class="nav-link" style="color: #dc2626;">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-trigger-btn" id="nav-cart-btn">
+          <span>🎒 Trip Cart</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+
+        <div id="nav-auth-slot">
+          <a href="/login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- My Bookings Main Page -->
+  <main class="container" style="padding-top: 36px; padding-bottom: 64px; max-width: 960px;">
+    
+    <div class="section-header" style="margin-bottom: 28px;">
+      <div>
+        <h1 class="section-title">My Travel Bookings</h1>
+        <p id="my-bookings-count" class="section-subtitle">Manage your trips, bundled services, and invoices.</p>
+      </div>
+      <a href="/services.html" class="btn btn-primary btn-sm">+ Book Another Trip</a>
+    </div>
+
+    <div id="my-bookings-container">
+      <!-- Loaded dynamically via my-bookings.js -->
+    </div>
+
+  </main>
+
+  <!-- Modify Booking Modal -->
+  <div id="modify-booking-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Modify Booking Itinerary</div>
+        <button id="close-modify-modal-btn" class="close-drawer-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="modify-booking-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label class="form-label" for="modify-place">Destination</label>
+            <input type="text" id="modify-place" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modify-start-date">Start Date</label>
+            <input type="date" id="modify-start-date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modify-end-date">End Date</label>
+            <input type="date" id="modify-end-date" class="form-input" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModifyModal()">Cancel</button>
+        <button type="button" id="save-modify-booking-btn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <span>🎒 Your Trip Cart</span>
+      </div>
+      <button class="close-drawer-btn">✕</button>
+    </div>
+    <div id="drawer-cart-items" class="cart-items-list"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span id="drawer-cart-subtotal" class="cart-subtotal-val">₹0</span>
+      </div>
+      <a href="/checkout.html" id="drawer-checkout-btn" class="btn btn-primary btn-block btn-lg">
+        Proceed to Bundled Checkout →
+      </a>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">✈ Voyage Travel Agency</span>
+      </div>
+      <div>
+        <span>Demo Credentials: <code>traveler@example.com</code> / <code>password123</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/my-bookings.js"></script>
+</body>
+</html>

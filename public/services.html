@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Catalog — Voyage Travel Agency</title>
+  <meta name="description" content="Browse and filter hotels, cabs, buses, cars, and vans across top worldwide destinations.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="logo-brand">
+        <div class="logo-icon">✈</div>
+        <span>Voyage</span>
+        <span class="logo-tag">Services</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index.html" class="nav-link">Home</a></li>
+          <li><a href="/services.html" class="nav-link active">All Services</a></li>
+          <li><a href="/services.html?type=hotel" class="nav-link">Hotels</a></li>
+          <li><a href="/services.html?type=cab" class="nav-link">Cabs</a></li>
+          <li><a href="/services.html?type=bus" class="nav-link">Buses</a></li>
+          <li><a href="/services.html?type=car" class="nav-link">Cars</a></li>
+          <li><a href="/services.html?type=van" class="nav-link">Vans</a></li>
+          <li><a href="/my-bookings.html" class="nav-link">My Bookings</a></li>
+          <li id="nav-admin-link" style="display: none;"><a href="/admin.html" class="nav-link" style="color: #dc2626;">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-trigger-btn" id="nav-cart-btn">
+          <span>🎒 Trip Cart</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+
+        <div id="nav-auth-slot">
+          <a href="/login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Catalog Page -->
+  <main class="container" style="padding-top: 36px; padding-bottom: 64px;">
+    
+    <!-- Catalog Header -->
+    <div class="section-header" style="margin-bottom: 24px;">
+      <div>
+        <h1 class="section-title">Explore Travel Inventory</h1>
+        <p id="results-count-label" class="section-subtitle">Loading available services...</p>
+      </div>
+    </div>
+
+    <!-- Layout with Filter Bar & Grid -->
+    <div style="display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start;">
+      
+      <!-- Filter Sidebar -->
+      <aside class="checkout-card" style="padding: 20px; position: sticky; top: 96px;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
+          <span>Filters</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetFilters()" style="padding: 4px 8px; font-size: 0.75rem;">Reset</button>
+        </h3>
+
+        <form id="services-filter-form" onsubmit="event.preventDefault(); applyFilters();">
+          <div class="form-group">
+            <label class="form-label" for="filter-search">Keyword Search</label>
+            <input type="text" id="filter-search" class="form-input" placeholder="e.g. Resort, Volvo, 4x4, Luxury...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-place">Destination</label>
+            <select id="filter-place" class="form-select">
+              <option value="all">All Destinations</option>
+              <option value="Goa">Goa</option>
+              <option value="Manali">Manali</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Paris">Paris</option>
+              <option value="Tokyo">Tokyo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-type">Service Category</label>
+            <select id="filter-type" class="form-select">
+              <option value="all">All 5 Categories</option>
+              <option value="hotel">🏨 Hotels & Resorts</option>
+              <option value="cab">🚕 Cabs & Taxis</option>
+              <option value="bus">🚌 AC Sleeper Buses</option>
+              <option value="car">🚗 Self-Drive Cars</option>
+              <option value="van">🚐 Vans & Shuttles</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-max-price">Max Price (₹)</label>
+            <input type="number" id="filter-max-price" class="form-input" placeholder="e.g. 10000" step="500">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Apply Filters
+          </button>
+        </form>
+      </aside>
+
+      <!-- Services Grid Area -->
+      <section>
+        <div id="services-grid-container" class="cards-grid">
+          <!-- Loaded dynamically via services.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <span>🎒 Your Trip Cart</span>
+      </div>
+      <button class="close-drawer-btn">✕</button>
+    </div>
+
+    <div id="drawer-cart-items" class="cart-items-list">
+      <!-- Rendered by cart.js -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span id="drawer-cart-subtotal" class="cart-subtotal-val">₹0</span>
+      </div>
+      <a href="/checkout.html" id="drawer-checkout-btn" class="btn btn-primary btn-block btn-lg">
+        Proceed to Bundled Checkout →
+      </a>
+    </div>
+  </aside>
+
+  <!-- Service Details & Reviews Modal -->
+  <div id="service-detail-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <div class="modal-title">Service Details & Reviews</div>
+        <button id="close-service-modal-btn" class="close-drawer-btn">✕</button>
+      </div>
+      <div id="service-modal-body" class="modal-body">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);">✈ Voyage Travel Agency</span>
+      </div>
+      <div>
+        <span>Demo Credentials: <code>traveler@example.com</code> / <code>password123</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/services.js"></script>
+</body>
+</html>
